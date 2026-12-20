@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'Privacy Policy';
+const description =
+  'DrawBell privacy policy. The app collects no personal data, has no backend server, and runs all AI inference on your device.';
+const updated = 'March 2026';
+---
+
+<BaseLayout {title} {description}>
+  <Header />
+
+  <main id="main-content" class="min-h-screen bg-[#FAF8F5] dark:bg-[#0C0B0A] pt-28 pb-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <p class="text-xs font-mono text-brand uppercase tracking-widest mb-3">Legal</p>
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-[#1C1917] dark:text-[#F0EDE8] mb-4">
+        Privacy Policy
+      </h1>
+      <p class="text-sm font-mono text-[#78716C] dark:text-[#9B9189] mb-10">
+        Last updated: <time datetime="2026-03">{updated}</time>
+      </p>
+
+      <div class="rounded-2xl border border-brand/30 bg-brand/5 p-6 mb-10">
+        <p class="text-[#1C1917] dark:text-[#F0EDE8] font-medium mb-2">
+          Your privacy is fully protected
+        </p>
+        <p class="text-sm text-[#78716C] dark:text-[#9B9189] leading-relaxed">
+          DrawBell collects no personal data. Everything stays on your device.
+          No accounts. No tracking. No cloud.
+        </p>
+      </div>
+
+      <div class="space-y-8 text-[#52433A] dark:text-[#9B9189] leading-relaxed">
+        <section>
+          <h2 class="font-display font-bold text-2xl text-[#1C1917] dark:text-[#F0EDE8] mb-3">Data We Store</h2>
+          <p class="mb-3">DrawBell stores the following data locally on your device only:</p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>Alarm schedules and settings</li>
+            <li>App preferences (theme, difficulty, snooze duration)</li>
+            <li>Dismissal statistics (categories drawn, attempts, timestamps)</li>
+          </ul>
+          <p class="mt-3">
+            This data is stored using Android's SharedPreferences and never leaves your device.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-bold text-2xl text-[#1C1917] dark:text-[#F0EDE8] mb-3">Data We Do NOT Collect</h2>
+          <p class="mb-3">We do not collect, transmit, or store any of the following:</p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>Your drawings or doodles</li>
+            <li>Location data</li>
+            <li>Device identifiers or advertising IDs</li>
+            <li>Analytics or usage telemetry</li>
+            <li>Crash reports (unless you manually share them)</li>
+            <li>Personal information of any kind</li>
+          </ul>
+          <p class="mt-3">
+            DrawBell has no backend server and makes no network requests.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-bold text-2xl text-[#1C1917] dark:text-[#F0EDE8] mb-3">On-Device AI</h2>
+          <p>
+            All doodle recognition is performed entirely on your device using a
+            TensorFlow Lite model bundled with the app. Your drawings are
+            processed in memory and immediately discarded. No drawing data is
+            ever written to disk or sent anywhere.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-bold text-2xl text-[#1C1917] dark:text-[#F0EDE8] mb-3">Notifications &amp; Permissions</h2>
+          <p class="mb-3">DrawBell requests the following permissions:</p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>POST_NOTIFICATIONS — to deliver alarm notifications</li>
+            <li>SCHEDULE_EXACT_ALARM — to fire alarms at precise times</li>
+            <li>VIBRATE — to vibrate on alarm</li>
+          </ul>
+          <p class="mt-3">
+            If you import a custom alarm sound, Android shows its own file picker
+            so no media-storage permission is needed. No permission is used to
+            collect or transmit data. All permissions are used solely for core
+            alarm functionality.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-bold text-2xl text-[#1C1917] dark:text-[#F0EDE8] mb-3">Children's Privacy</h2>
+          <p>
+            DrawBell does not knowingly collect any information from children
+            under the age of 13. Because we collect no personal data at all, the
+            app is safe for users of any age.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-bold text-2xl text-[#1C1917] dark:text-[#F0EDE8] mb-3">Changes to This Policy</h2>
+          <p>
+            If we make material changes to this Privacy Policy, we will update
+            the last updated date and notify users via an in-app notice on the
+            next launch. Continued use of the app after changes constitutes
+            acceptance of the updated policy.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-bold text-2xl text-[#1C1917] dark:text-[#F0EDE8] mb-3">Contact</h2>
+          <p>
+            If you have any questions or concerns about this Privacy Policy,
+            visit the <a href="/contact" class="text-brand underline underline-offset-2">Contact page</a>
+            or email <a href="mailto:hi@kashifkhan.dev" class="text-brand underline underline-offset-2">hi@kashifkhan.dev</a>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

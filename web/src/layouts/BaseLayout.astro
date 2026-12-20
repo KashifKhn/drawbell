@@ -36,7 +36,7 @@ const orgSchema = {
   '@type': 'Organization',
   name: 'DrawBell',
   url: 'https://drawbell.kashifkhan.dev',
-  logo: 'https://drawbell.kashifkhan.dev/favicon.png',
+  logo: 'https://drawbell.kashifkhan.dev/icon-512.png',
   description:
     'DrawBell is an Android alarm app that uses on-device AI to verify your drawings before dismissing the alarm.',
   sameAs: [
@@ -67,7 +67,10 @@ const webSiteSchema = {
   <!-- Primary SEO -->
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
+  <!-- Canonical & language -->
   <link rel="canonical" href={canonicalURL} />
+  <link rel="alternate" hreflang="en" href={canonicalURL} />
+  <link rel="alternate" hreflang="x-default" href={canonicalURL} />
   <meta name="robots"
         content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   {author && <meta name="author" content={author} />}
@@ -100,10 +103,18 @@ const webSiteSchema = {
     <meta property="article:tag" content={tag} />
   ))}
 
-  <!-- Favicon -->
-  <link rel="icon"             type="image/png" href="/favicon.png" />
-  <link rel="apple-touch-icon" href="/favicon.png" />
+  <!-- Favicon & web app manifest -->
+  <link rel="icon"             type="image/png" sizes="64x64" href="/favicon.png" />
+  <link rel="icon"             type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="alternate" type="application/rss+xml" title="DrawBell Blog" href="/rss.xml" />
+
+  <!-- Resource hints & critical font preloads -->
+  <link rel="preconnect" href="https://api.github.com" crossorigin />
+  <link rel="dns-prefetch" href="https://api.github.com" />
+  <link rel="preload" href="/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- JSON-LD: Organization + WebSite -->
   <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
@@ -132,6 +143,14 @@ const webSiteSchema = {
   font-sans antialiased
   transition-colors duration-300
 ">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]
+           focus:px-4 focus:py-2 focus:rounded-full focus:bg-brand focus:text-white
+           focus:text-sm focus:font-medium"
+  >
+    Skip to content
+  </a>
   <slot />
 
   <Analytics />

@@ -10,7 +10,7 @@ const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf())
   .slice(0, 3);
 
-const title       = 'DrawBell — The Alarm That Makes You Draw to Dismiss';
+const title       = 'The Alarm You Draw to Dismiss';
 const description =
   'DrawBell uses on-device AI to verify your doodle before the alarm stops. 345 categories, no internet required, zero data collected. Free Android alarm app.';
 
@@ -104,6 +104,7 @@ const faqSchema = {
 
   <Header />
 
+  <main id="main-content">
   <!-- ══════════════════════════════════════════════
        HERO
   ══════════════════════════════════════════════ -->
@@ -141,14 +142,15 @@ const faqSchema = {
                      text-[#1C1917] dark:text-[#F0EDE8]">
             <span class="block text-5xl sm:text-6xl xl:text-7xl">The alarm you</span>
             <span class="block text-5xl sm:text-6xl xl:text-7xl text-brand">can't dismiss</span>
-            <span class="block text-5xl sm:text-6xl xl:text-7xl">without waking up.</span>
+            <span class="block text-5xl sm:text-6xl xl:text-7xl">until you draw.</span>
           </h1>
 
           <p class="text-lg leading-relaxed mb-8 max-w-xl
                     text-[#78716C] dark:text-[#9B9189]">
             DrawBell rings. You get a random drawing prompt — <em class="not-italic text-[#1C1917] dark:text-[#F0EDE8]">"Draw a cat."</em>
-            The on-device AI verifies your drawing. No correct drawing → no dismissal.
-            Your drawings never leave your phone. Ever.
+            You sketch it on the screen, and the on-device AI checks your doodle before the alarm will stop.
+            No correct drawing, no dismissal. The model runs fully offline on Android with 345 prompts
+            from Google Quick Draw, and your drawings never leave your phone. Ever.
           </p>
 
           <!-- CTAs -->
@@ -222,7 +224,7 @@ const faqSchema = {
         </div>
 
         <!-- Right: Animated Demo -->
-        <div class="lg:justify-self-end w-full max-w-[380px] mx-auto lg:mx-0 animate-float">
+        <figure class="lg:justify-self-end w-full max-w-[380px] mx-auto lg:mx-0 animate-float m-0">
           <div
             id="hero-demo"
             class="relative rounded-3xl overflow-hidden
@@ -264,10 +266,10 @@ const faqSchema = {
             <div id="phase-draw" class="phase hidden px-5 pt-5 pb-5">
               <div class="text-center mb-3">
                 <p class="text-xs font-mono text-[#9B9189] mb-1">CHALLENGE · HARD MODE</p>
-                <h2 class="font-display font-bold text-xl
+                <p class="font-display font-bold text-xl
                            text-[#1C1917] dark:text-[#F0EDE8]">
                   Draw a <span class="text-brand">cat</span>
-                </h2>
+                </p>
               </div>
 
               <!-- Drawing canvas -->
@@ -359,7 +361,12 @@ const faqSchema = {
               <p class="text-xs text-[#9B9189] mt-3">Good morning. 🌅</p>
             </div>
           </div>
-        </div>
+          <figcaption class="sr-only">
+            DrawBell alarm screen: the 07:00 alarm rings, a prompt asks the user
+            to draw a cat, and the on-device AI confirms the doodle at 82%
+            confidence to dismiss the alarm.
+          </figcaption>
+        </figure>
       </div>
     </div>
 
@@ -412,6 +419,107 @@ const faqSchema = {
       </div>
     </div>
   </div>
+
+  <!-- ══════════════════════════════════════════════
+       KEY TAKEAWAYS & TABLE OF CONTENTS
+  ══════════════════════════════════════════════ -->
+  <section id="overview" class="py-24 bg-[#FAF8F5] dark:bg-[#0C0B0A]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-12">
+        <div class="animate-on-scroll">
+          <p class="text-xs font-mono text-brand uppercase tracking-widest mb-3">Overview</p>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl
+                     text-[#1C1917] dark:text-[#F0EDE8]">
+            Key takeaways
+          </h2>
+          <ul class="mt-8 space-y-4">
+            {[
+              'DrawBell is a free Android alarm app that will not stop ringing until you draw a prompted object.',
+              'A 345-category SE-ResNet model runs on-device and verifies your doodle at 76.19% top-1 accuracy.',
+              'Easy mode needs 40% confidence, Medium 60%, and Hard 75% — each with a different mercy rule.',
+              'The 8.44 MB model is bundled in the APK, so alarm dismissal works with no internet connection.',
+              'No account, no analytics, and no backend server: drawings are processed in memory and never leave the device.',
+            ].map((item) => (
+              <li class="flex gap-3 text-[#52433A] dark:text-[#9B9189] leading-relaxed">
+                <svg class="w-4 h-4 text-brand shrink-0 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-8 text-sm font-mono text-[#78716C] dark:text-[#9B9189]">
+            Last updated: <time datetime="2026-12-20">December 20, 2026</time>
+          </p>
+        </div>
+
+        <nav aria-label="Table of contents" class="animate-on-scroll lg:border-l lg:border-[#DDD5CB] dark:lg:border-[#2E2B28] lg:pl-8">
+          <h3 class="text-xs font-mono uppercase tracking-widest text-brand mb-4">On this page</h3>
+          <ul class="space-y-2 text-sm">
+            {[
+              { label: 'What is DrawBell?', href: '#what-is-drawbell' },
+              { label: 'How It Works',       href: '#how-it-works'      },
+              { label: 'The AI Model',       href: '#ai-model'          },
+              { label: 'Difficulty Levels',  href: '#difficulty'        },
+              { label: 'Example Morning',    href: '#example'           },
+              { label: 'Download',           href: '#download'          },
+              { label: 'FAQ',                href: '#faq'               },
+              { label: 'Sources',            href: '#sources'           },
+            ].map(({ label, href }) => (
+              <li>
+                <a href={href} class="text-[#78716C] dark:text-[#9B9189] hover:text-brand transition-colors duration-200">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       WHAT IS DRAWBLL
+  ══════════════════════════════════════════════ -->
+  <section id="what-is-drawbell" class="py-24 bg-[#F2EDE6] dark:bg-[#111010]
+           border-y border-[#DDD5CB] dark:border-[#2E2B28]">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <p class="text-xs font-mono text-brand uppercase tracking-widest mb-3 animate-on-scroll">Definition</p>
+      <h2 class="font-display font-extrabold text-4xl sm:text-5xl
+                 text-[#1C1917] dark:text-[#F0EDE8] mb-6 animate-on-scroll">
+        What is DrawBell?
+      </h2>
+      <p class="text-lg leading-relaxed text-[#52433A] dark:text-[#9B9189] mb-10 animate-on-scroll">
+        DrawBell is a free Android alarm app that will not stop ringing until you
+        draw the object the prompt asks for. When the alarm fires, a full-screen
+        challenge shows a random category — for example, "Draw a cat" — and you
+        sketch it with your finger. A TensorFlow Lite SE-ResNet model with 345
+        categories from Google Quick Draw runs entirely on your device and checks
+        the doodle before allowing the alarm to stop. Easy mode requires a top-3
+        match at 40% confidence, Medium requires a top-1 match at 60%, and Hard
+        requires 75% with no mercy rule. The model is 8.44 MB, works without an
+        internet connection, and needs no account.
+      </p>
+
+      <h3 class="font-display font-bold text-xl
+                 text-[#1C1917] dark:text-[#F0EDE8] mb-4 animate-on-scroll">
+        Key terms
+      </h3>
+      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-on-scroll">
+        {[
+          ['On-device AI', 'Machine learning inference that runs on your phone using the bundled model, with no server call.'],
+          ['Confidence threshold', 'The minimum probability the model must assign to the prompted category before the alarm stops.'],
+          ['Mercy rule', 'A 10% threshold reduction after repeated failed attempts. Active after 5 failures on Easy and 10 on Medium. Hard has none.'],
+          ['Quick Draw categories', 'The 345 object and concept classes used as drawing prompts, sourced from the Google Quick Draw dataset.'],
+        ].map(([term, def]) => (
+          <div class="rounded-2xl border border-[#DDD5CB] dark:border-[#2E2B28] bg-white dark:bg-[#131211] p-5">
+            <dt class="font-display font-bold text-base text-[#1C1917] dark:text-[#F0EDE8] mb-2">{term}</dt>
+            <dd class="text-sm text-[#78716C] dark:text-[#9B9189] leading-relaxed">{def}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
 
   <!-- ══════════════════════════════════════════════
        HOW IT WORKS
@@ -477,6 +585,20 @@ const faqSchema = {
             </p>
           </div>
         ))}
+      </div>
+
+      <div class="mt-12 rounded-2xl border border-[#DDD5CB] dark:border-[#2E2B28]
+                  bg-white dark:bg-[#131211] p-6 sm:p-8 animate-on-scroll">
+        <h3 class="font-display font-bold text-xl
+                   text-[#1C1917] dark:text-[#F0EDE8] mb-4">
+          Set up DrawBell in four steps
+        </h3>
+        <ol class="list-decimal list-inside space-y-3 text-[#52433A] dark:text-[#9B9189] leading-relaxed">
+          <li><strong class="text-[#1C1917] dark:text-[#F0EDE8] font-medium">Install:</strong> Download the APK from the download page and allow installs from unknown sources.</li>
+          <li><strong class="text-[#1C1917] dark:text-[#F0EDE8] font-medium">Set alarm:</strong> Pick a time, repeat days, and difficulty level, then save the alarm.</li>
+          <li><strong class="text-[#1C1917] dark:text-[#F0EDE8] font-medium">Draw:</strong> When the alarm fires, sketch the prompted object on the screen before it will stop.</li>
+          <li><strong class="text-[#1C1917] dark:text-[#F0EDE8] font-medium">Dismiss:</strong> Once the on-device AI confirms your doodle above the threshold, the alarm stops.</li>
+        </ol>
       </div>
     </div>
   </section>
@@ -572,6 +694,50 @@ const faqSchema = {
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
                 </svg>
                 <span class="text-[#78716C] dark:text-[#9B9189]">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+        <div class="p-6 rounded-2xl border border-[#DDD5CB] dark:border-[#2E2B28]
+                    bg-white dark:bg-[#131211] animate-on-scroll">
+          <h3 class="font-display font-bold text-lg mb-4
+                     text-[#1C1917] dark:text-[#F0EDE8]">
+            Inference pipeline
+          </h3>
+          <pre class="rounded-xl bg-[#131211] border border-[#2E2B28] p-4 overflow-x-auto
+                      text-xs leading-relaxed text-[#F0EDE8] font-mono mb-4"><code>strokes → 28×28 grayscale → SE-ResNet (Float16 TFLite) → 345-class softmax → top-1 / top-3</code></pre>
+          <p class="text-sm text-[#78716C] dark:text-[#9B9189] leading-relaxed">
+            Each drawing is rasterised to a 28×28 grayscale image and passed
+            through the bundled SE-ResNet in a single forward pass. The output is
+            a probability for each of the 345 categories, which the difficulty
+            rules compare against the prompted object.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-[#DDD5CB] dark:border-[#2E2B28]
+                    bg-white dark:bg-[#131211] animate-on-scroll">
+          <h3 class="font-display font-bold text-lg mb-4
+                     text-[#1C1917] dark:text-[#F0EDE8]">
+            Training results
+          </h3>
+          <p class="text-sm text-[#78716C] dark:text-[#9B9189] leading-relaxed mb-4">
+            Our training run used 60 epochs on a Kaggle P100 GPU and produced the
+            model that ships in the app. We measured these results on the
+            345-category Quick Draw task:
+          </p>
+          <ul class="space-y-2 text-sm">
+            {[
+              ['Top-1 accuracy', '76.19%'],
+              ['Top-3 accuracy', '89.51%'],
+              ['Categories', '345'],
+              ['Model size', '8.44 MB (Float16 TFLite)'],
+            ].map(([k, v]) => (
+              <li class="flex gap-3">
+                <strong class="text-[#1C1917] dark:text-[#F0EDE8] font-medium shrink-0">{k}:</strong>
+                <span class="text-[#78716C] dark:text-[#9B9189] font-mono">{v}</span>
               </li>
             ))}
           </ul>
@@ -751,6 +917,31 @@ const faqSchema = {
   </section>
 
   <!-- ══════════════════════════════════════════════
+       EXAMPLE MORNING
+  ══════════════════════════════════════════════ -->
+  <section id="example" class="py-24 bg-[#FAF8F5] dark:bg-[#0C0B0A]">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <p class="text-xs font-mono text-brand uppercase tracking-widest mb-3 animate-on-scroll">Example</p>
+      <h2 class="font-display font-extrabold text-4xl sm:text-5xl
+                 text-[#1C1917] dark:text-[#F0EDE8] mb-6 animate-on-scroll">
+        A Monday morning with DrawBell
+      </h2>
+      <p class="text-lg leading-relaxed text-[#52433A] dark:text-[#9B9189] animate-on-scroll">
+        At 7:00 AM the alarm fires full-screen. The prompt says "Draw a
+        bicycle." In Medium mode the SE-ResNet model produces its top prediction,
+        and the alarm stops only once that prediction is the prompted category
+        at 60% confidence or higher. A rough frame with two wheels is usually
+        enough, because the model was trained on 50 million quick sketches
+        rather than polished illustrations. If the first attempts miss, DrawBell
+        keeps the alarm ringing; on Easy mode a mercy rule lowers the threshold
+        by 10% after five failures. Once the doodle matches, the alarm is
+        dismissed and the drawing is discarded. The whole check happens locally
+        on the phone, with no network request.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
        DOWNLOAD
   ══════════════════════════════════════════════ -->
   <section
@@ -851,20 +1042,58 @@ const faqSchema = {
                             text-[#1C1917] dark:text-[#F0EDE8]
                             font-medium text-sm hover:text-brand dark:hover:text-brand
                             transition-colors duration-200">
-              {name}
+              <h3 class="text-sm font-medium">{name}</h3>
               <svg class="w-4 h-4 text-[#9B9189] shrink-0 ml-4 transition-transform duration-300
                           group-open:rotate-45"
                    fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
               </svg>
             </summary>
-            <div class="px-6 pb-5 text-sm text-[#78716C] dark:text-[#9B9189] leading-relaxed
-                        border-t border-[#DDD5CB] dark:border-[#2E2B28] pt-4">
+            <p class="px-6 pb-5 text-sm text-[#78716C] dark:text-[#9B9189] leading-relaxed
+                      border-t border-[#DDD5CB] dark:border-[#2E2B28] pt-4">
               {acceptedAnswer.text}
-            </div>
+            </p>
           </details>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SOURCES
+  ══════════════════════════════════════════════ -->
+  <section id="sources" class="py-24 bg-[#F2EDE6] dark:bg-[#111010]
+           border-t border-[#DDD5CB] dark:border-[#2E2B28]">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <p class="text-xs font-mono text-brand uppercase tracking-widest mb-3 animate-on-scroll">References</p>
+      <h2 class="font-display font-extrabold text-4xl sm:text-5xl
+                 text-[#1C1917] dark:text-[#F0EDE8] mb-6 animate-on-scroll">
+        Sources and further reading
+      </h2>
+      <p class="text-[#52433A] dark:text-[#9B9189] leading-relaxed animate-on-scroll">
+        The dataset, architecture, and runtime claims on this page come from the
+        published references below and the DrawBell source code. The dataset and
+        model repository links are the primary sources for the 345 categories
+        and 50 million drawings used to train the classifier.
+      </p>
+      <ul class="mt-8 space-y-4 text-sm animate-on-scroll">
+        {[
+          { label: 'Quick, Draw! dataset', href: 'https://quickdraw.withgoogle.com/data', note: 'Google Creative Lab dataset of 50 million drawings across 345 categories.' },
+          { label: 'Jongejan et al. (2016) — The Quick, Draw! A.I. Experiment', href: 'https://quickdraw.withgoogle.com/', note: 'Original description of the collection game and dataset.' },
+          { label: 'Quick, Stat! (arXiv:1907.06417)', href: 'https://arxiv.org/abs/1907.06417', note: 'Independent statistical analysis confirming the dataset size and category count.' },
+          { label: 'Squeeze-and-Excitation Networks (arXiv:1709.01507)', href: 'https://arxiv.org/abs/1709.01507', note: 'Hu et al., 2018 — the SE block used in the SE-ResNet classifier.' },
+          { label: 'TensorFlow Lite', href: 'https://www.tensorflow.org/lite', note: 'On-device inference framework used for the bundled Float16 model.' },
+          { label: 'Google AI Edge LiteRT', href: 'https://ai.google.dev/edge/litert', note: 'Current runtime documentation for on-device inference.' },
+        ].map(({ label, href, note }) => (
+          <li class="flex flex-col gap-1">
+            <a href={href} target="_blank" rel="noopener noreferrer"
+               class="text-brand hover:underline underline-offset-2 font-medium">
+              {label}
+            </a>
+            <span class="text-[#78716C] dark:text-[#9B9189]">{note}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -915,11 +1144,12 @@ const faqSchema = {
       </div>
     </section>
   )}
+  </main>
 
   <Footer />
 </BaseLayout>
 
-<style>
+<style is:global>
   /* ─── Phase transition animation ─────────────────── */
   .phase {
     transition: opacity 0.4s ease, transform 0.4s ease;

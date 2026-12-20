@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'Terms of Service';
+const description =
+  'Terms of Service for DrawBell, a free Android alarm app that uses on-device AI to verify a drawing before dismissing the alarm.';
+const updated = 'March 2026';
+---
+
+<BaseLayout {title} {description}>
+  <Header />
+
+  <main id="main-content" class="min-h-screen bg-[#FAF8F5] dark:bg-[#0C0B0A] pt-28 pb-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <p class="text-xs font-mono text-brand uppercase tracking-widest mb-3">Legal</p>
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-[#1C1917] dark:text-[#F0EDE8] mb-4">
+        Terms of Service
+      </h1>
+      <p class="text-sm font-mono text-[#78716C] dark:text-[#9B9189] mb-10">
+        Last updated: <time datetime="2026-03">{updated}</time>
+      </p>
+
+      <div class="space-y-8 text-[#52433A] dark:text-[#9B9189] leading-relaxed">
+        <section>
+          <h2 class="font-display font-bold text-2xl text-[#1C1917] dark:text-[#F0EDE8] mb-3">1. Acceptance of Terms</h2>
+          <p>
+            By downloading, installing, or using DrawBell ("the App"), you agree
+            to be bound by these Terms of Service. If you do not agree to these
+            terms, please uninstall and discontinue use of the App.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-bold text-2xl text-[#1C1917] dark:text-[#F0EDE8] mb-3">2. Description of Service</h2>
+          <p>
+            DrawBell is an alarm application that requires users to complete a
+            doodle-drawing challenge verified by an on-device AI model in order to
+            dismiss an alarm. The App operates entirely on your device and does
+            not require an internet connection.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-bold text-2xl text-[#1C1917] dark:text-[#F0EDE8] mb-3">3. No Warranty — Alarm Reliability</h2>
+          <p class="mb-3">
+            DrawBell is provided "as is" and "as available" without any warranty
+            of any kind. We do not guarantee that alarms will fire at the exact
+            scheduled time on every device. Alarm delivery depends on your
+            device's battery optimisation settings, Android version, and other
+            system factors outside our control.
+          </p>
+          <p>
+            YOU ASSUME ALL RISK related to using DrawBell as a wake-up alarm. We
+            are not liable for missed appointments, late arrivals, or any other
+            consequence of a missed or delayed alarm.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-bold text-2xl text-[#1C1917] dark:text-[#F0EDE8] mb-3">4. Permitted Use</h2>
+          <p class="mb-3">You may use the App for personal, non-commercial purposes. You may not:</p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>Reverse-engineer, decompile, or disassemble the App</li>
+            <li>Use the App for any unlawful purpose</li>
+            <li>Distribute, sell, or sublicense the App</li>
+            <li>Remove or alter any proprietary notices in the App</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="font-display font-bold text-2xl text-[#1C1917] dark:text-[#F0EDE8] mb-3">5. AI Model &amp; Drawing Challenge</h2>
+          <p>
+            The AI model used for doodle recognition is trained on the Google
+            Quick Draw dataset and runs entirely on your device. Recognition
+            accuracy is approximately 76% top-1. The App applies difficulty-based
+            thresholds that may affect how strictly your drawing is judged. We
+            make no guarantee that every drawing will be correctly recognised.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-bold text-2xl text-[#1C1917] dark:text-[#F0EDE8] mb-3">6. Limitation of Liability</h2>
+          <p>
+            To the fullest extent permitted by applicable law, DrawBell and its
+            developers shall not be liable for any indirect, incidental, special,
+            or consequential damages arising from your use or inability to use
+            the App, including but not limited to missed alarms, lost data, or
+            personal injury.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-bold text-2xl text-[#1C1917] dark:text-[#F0EDE8] mb-3">7. Changes to Terms</h2>
+          <p>
+            We reserve the right to modify these Terms at any time. Material
+            changes will be communicated through an in-app notice or an update to
+            this page. Continued use of the App after changes are posted
+            constitutes your acceptance of the new Terms.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-bold text-2xl text-[#1C1917] dark:text-[#F0EDE8] mb-3">8. Governing Law</h2>
+          <p>
+            These Terms shall be governed by and construed in accordance with
+            applicable law. Any disputes arising under these Terms shall be
+            subject to the exclusive jurisdiction of the competent courts.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="font-display font-bold text-2xl text-[#1C1917] dark:text-[#F0EDE8] mb-3">9. Contact</h2>
+          <p>
+            If you have any questions about these Terms, reach out via the
+            <a href="/contact" class="text-brand underline underline-offset-2">Contact page</a>
+            or email <a href="mailto:hi@kashifkhan.dev" class="text-brand underline underline-offset-2">hi@kashifkhan.dev</a>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

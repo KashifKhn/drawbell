@@ -1,0 +1,28 @@
+{
+  "faq": [
+    {
+      "question": "What is DrawBell?",
+      "answer": "DrawBell is a free Android alarm app that will not stop ringing until you draw a prompt. An on-device AI model verifies your doodle before the alarm is dismissed."
+    },
+    {
+      "question": "What if I cannot draw well?",
+      "answer": "Easy mode accepts any of the top-3 AI predictions and only requires 40% confidence, and after 5 failed attempts the threshold drops by 10%. The model was trained on 50 million Quick Draw sketches, not fine art."
+    },
+    {
+      "question": "Does DrawBell require internet to dismiss the alarm?",
+      "answer": "No. The 8.44 MB model is bundled inside the app and runs fully on-device using TFLite, so alarm dismissal works without an internet connection."
+    },
+    {
+      "question": "Does DrawBell collect my drawing data?",
+      "answer": "No. AI inference runs entirely on-device and drawings are processed in memory. DrawBell has no backend server and collects no personal data."
+    },
+    {
+      "question": "How many drawing prompts does DrawBell have?",
+      "answer": "345 categories from the Google Quick Draw dataset, ranging from everyday objects to landmarks."
+    },
+    {
+      "question": "Is DrawBell free?",
+      "answer": "Yes. DrawBell is free to download and use, with no in-app purchases or subscriptions."
+    }
+  ]
+}

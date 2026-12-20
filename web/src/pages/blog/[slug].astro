@@ -47,7 +47,7 @@ const blogPostSchema = {
   publisher: {
     '@type': 'Organization',
     name: 'DrawBell',
-    logo: { '@type': 'ImageObject', url: 'https://drawbell.kashifkhan.dev/favicon.svg' },
+    logo: { '@type': 'ImageObject', url: 'https://drawbell.kashifkhan.dev/icon-512.png' },
   },
   image: image
     ? new URL(image, Astro.site).toString()
@@ -97,7 +97,7 @@ const breadcrumbSchema = {
 
   <Header />
 
-  <main class="min-h-screen bg-[#FAF8F5] dark:bg-[#0C0B0A] pt-28 pb-24">
+  <main id="main-content" class="min-h-screen bg-[#FAF8F5] dark:bg-[#0C0B0A] pt-28 pb-24">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
 
       <!-- Back link -->
