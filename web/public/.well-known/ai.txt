@@ -1,0 +1,14 @@
+# DrawBell — AI discovery file
+# https://drawbell.kashifkhan.dev/
+
+Site: https://drawbell.kashifkhan.dev/
+Name: DrawBell
+Summary: DrawBell is a free Android alarm app that uses on-device AI to verify a doodle before the alarm stops. It has 345 drawing categories, requires no internet connection, and collects no data.
+AI summary: https://drawbell.kashifkhan.dev/ai/summary.json
+AI FAQ: https://drawbell.kashifkhan.dev/ai/faq.json
+Sitemap: https://drawbell.kashifkhan.dev/sitemap.xml
+
+Sources:
+- https://quickdraw.withgoogle.com/data
+- https://github.com/KashifKhn/drawbell
+- https://huggingface.co/zarqankhn/quickdraw-345-tflite

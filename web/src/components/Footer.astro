@@ -28,7 +28,7 @@ const links = {
       <!-- Brand column -->
       <div>
         <a href="/" aria-label="DrawBell home" class="inline-block mb-4">
-          <img src="/favicon.png" alt="DrawBell" class="h-9 w-auto" />
+          <img src="/favicon.svg" alt="DrawBell" width="36" height="36" class="h-9 w-9" />
         </a>
         <p class="text-sm text-[#78716C] dark:text-[#9B9189] leading-relaxed max-w-xs">
           The alarm that makes you prove you're awake. On-device AI. Zero data collected. Android-first.
@@ -94,6 +94,11 @@ const links = {
       text-xs text-[#78716C] dark:text-[#9B9189]
     ">
       <span>© {year} DrawBell · Built by <a href="https://kashifkhan.dev" class="hover:text-brand transition-colors">Kashif Khan</a></span>
+      <nav aria-label="Legal" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <a href="/privacy" class="hover:text-brand transition-colors">Privacy Policy</a>
+        <a href="/terms" class="hover:text-brand transition-colors">Terms of Service</a>
+        <a href="/contact" class="hover:text-brand transition-colors">Contact</a>
+      </nav>
       <span class="font-mono">
         Model: SE-ResNet · 345 categories · 8.44 MB · On-device
       </span>

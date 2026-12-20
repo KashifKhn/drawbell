@@ -1,0 +1,23 @@
+{
+  "name": "DrawBell",
+  "url": "https://drawbell.kashifkhan.dev/",
+  "description": "Free Android alarm app that uses on-device AI to verify your drawing before the alarm stops. 345 drawing categories, no internet required, zero data collected.",
+  "platform": "Android",
+  "price": "Free",
+  "model": {
+    "architecture": "SE-ResNet",
+    "format": "TFLite Float16",
+    "size": "8.44 MB",
+    "input": "28x28 grayscale",
+    "categories": 345,
+    "top1Accuracy": "76.19%",
+    "top3Accuracy": "89.51%",
+    "location": "on-device"
+  },
+  "links": {
+    "download": "https://drawbell.kashifkhan.dev/download",
+    "blog": "https://drawbell.kashifkhan.dev/blog",
+    "github": "https://github.com/KashifKhn/drawbell",
+    "model": "https://huggingface.co/zarqankhn/quickdraw-345-tflite"
+  }
+}

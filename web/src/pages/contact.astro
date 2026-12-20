@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'Contact';
+const description =
+  'Contact the DrawBell developer for questions, bug reports, and feature requests. Email hi@kashifkhan.dev or open an issue on GitHub.';
+---
+
+<BaseLayout {title} {description}>
+  <Header />
+
+  <main id="main-content" class="min-h-screen bg-[#FAF8F5] dark:bg-[#0C0B0A] pt-28 pb-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <p class="text-xs font-mono text-brand uppercase tracking-widest mb-3">Support</p>
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-[#1C1917] dark:text-[#F0EDE8] mb-4">
+        Contact DrawBell
+      </h1>
+      <p class="text-[#78716C] dark:text-[#9B9189] text-lg mb-10 max-w-xl">
+        Questions, bug reports, feature requests — all welcome. We typically
+        respond within 2–4 business days.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+        <a
+          href="mailto:hi@kashifkhan.dev"
+          class="rounded-2xl border border-[#DDD5CB] dark:border-[#2E2B28] bg-white dark:bg-[#131211] p-6
+                 hover:border-brand/40 transition-colors duration-200"
+        >
+          <p class="text-xs font-mono uppercase tracking-widest text-brand mb-2">Email</p>
+          <p class="font-medium text-[#1C1917] dark:text-[#F0EDE8]">hi@kashifkhan.dev</p>
+          <p class="text-sm text-[#78716C] dark:text-[#9B9189] mt-2">
+            Best for privacy questions and general feedback.
+          </p>
+        </a>
+
+        <a
+          href="https://github.com/KashifKhn/drawbell/issues/new?template=bug_report.yml"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-2xl border border-[#DDD5CB] dark:border-[#2E2B28] bg-white dark:bg-[#131211] p-6
+                 hover:border-brand/40 transition-colors duration-200"
+        >
+          <p class="text-xs font-mono uppercase tracking-widest text-brand mb-2">Bug Report</p>
+          <p class="font-medium text-[#1C1917] dark:text-[#F0EDE8]">Open an issue on GitHub</p>
+          <p class="text-sm text-[#78716C] dark:text-[#9B9189] mt-2">
+            Include your Android version and device model.
+          </p>
+        </a>
+
+        <a
+          href="https://github.com/KashifKhn/drawbell"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-2xl border border-[#DDD5CB] dark:border-[#2E2B28] bg-white dark:bg-[#131211] p-6
+                 hover:border-brand/40 transition-colors duration-200"
+        >
+          <p class="text-xs font-mono uppercase tracking-widest text-brand mb-2">Source Code</p>
+          <p class="font-medium text-[#1C1917] dark:text-[#F0EDE8]">github.com/KashifKhn/drawbell</p>
+          <p class="text-sm text-[#78716C] dark:text-[#9B9189] mt-2">
+            App source, issues, and release notes.
+          </p>
+        </a>
+
+        <a
+          href="https://kashifkhan.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-2xl border border-[#DDD5CB] dark:border-[#2E2B28] bg-white dark:bg-[#131211] p-6
+                 hover:border-brand/40 transition-colors duration-200"
+        >
+          <p class="text-xs font-mono uppercase tracking-widest text-brand mb-2">Developer</p>
+          <p class="font-medium text-[#1C1917] dark:text-[#F0EDE8]">Kashif Khan</p>
+          <p class="text-sm text-[#78716C] dark:text-[#9B9189] mt-2">
+            kashifkhan.dev
+          </p>
+        </a>
+      </div>
+
+      <section class="rounded-2xl border border-[#DDD5CB] dark:border-[#2E2B28] bg-white dark:bg-[#131211] p-6">
+        <h2 class="font-display font-bold text-xl text-[#1C1917] dark:text-[#F0EDE8] mb-3">
+          Before you write
+        </h2>
+        <p class="text-sm text-[#78716C] dark:text-[#9B9189] leading-relaxed">
+          DrawBell has no backend server and collects no personal data, so there
+          is no account to recover and no server-side data to delete. If an alarm
+          did not fire, check Android battery optimisation settings first, then
+          open a bug report with your device model and Android version. For
+          privacy details, read the
+          <a href="/privacy" class="text-brand underline underline-offset-2">Privacy Policy</a>.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
